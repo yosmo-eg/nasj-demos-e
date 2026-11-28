@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بكسل · أكاديمية البرمجة والتصميم</title>
+<meta name="description" content="بكسل: أكاديمية عربية تعلّم البرمجة والتصميم والتسويق الرقمي بمنهج مشاريع عملي، للمبتدئين والشباب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1b27e8; --blue-d:#101ab5; --lime:#d9ff3d; --ink:#0b0b0b; --paper:#f1f0e9;
+  --line:rgba(255,255,255,.16); --muted:#8d8d86;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font-family:Tajawal,Cairo,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1280px,92vw);margin:0 auto}
+h1,h2,h3,h4{margin:0;font-family:Cairo,sans-serif;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+
+/* nav */
+header{position:fixed;inset-inline:0;top:0;z-index:80;transition:background .3s,backdrop-filter .3s}
+header.scrolled{background:rgba(11,11,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:Cairo;font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+.brand .star{width:34px;height:34px;color:var(--lime);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.links{display:flex;gap:1.8rem;font-weight:700;font-size:.95rem;color:#e8e8e2}
+.links a{position:relative;padding:.2rem 0}
+.links a:after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:right;transition:transform .25s}
+.links a:hover:after{transform:scaleX(1)}
+.nav-end{display:flex;align-items:center;gap:.8rem}
+.avail{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem;color:#dcdcd4}
+.avail i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(217,255,61,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(217,255,61,0)}100%{box-shadow:0 0 0 0 rgba(217,255,61,0)}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--lime);color:var(--ink);font-family:Cairo;font-weight:900;font-size:.9rem;
+  padding:.75rem 1.3rem;border-radius:999px;border:0;cursor:pointer;transition:.2s}
+.btn:hover{background:#e7ff86;transform:translateY(-2px)}
+.btn.outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.outline:hover{border-color:var(--lime);color:var(--lime);background:transparent}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:40px;place-items:center;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:3px auto}
+
+/* hero */
+.hero{background:var(--blue);padding:7.5rem 0 0;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(1200px 500px at 80% 0%, rgba(255,255,255,.09), transparent 60%),
+  radial-gradient(700px 500px at 10% 100%, rgba(0,0,0,.25), transparent 60%);pointer-events:none}
+.hero-top{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:start;position:relative;z-index:3}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:800;letter-spacing:.02em;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.35rem .75rem;border-radius:999px}
+.hero-top .lead{justify-self:center;max-width:34ch;text-align:center;font-size:.95rem;line-height:1.7;color:#dfe0ff;margin:0;font-weight:500}
+.hero-top .right{justify-self:end;text-align:end;font-size:.8rem;font-weight:700;color:#c7c9ff;line-height:1.9}
+.hero-type{position:relative;padding:1.5rem 0 3.5rem;z-index:2}
+.hero-type h1{font-size:clamp(3.2rem,11.2vw,9.2rem);color:var(--lime);line-height:1.15;letter-spacing:-.045em;text-align:center;position:relative;z-index:2}
+.hero-type h1 span{display:block}
+.hero-figure{position:absolute;inset-inline-end:0;bottom:-1rem;width:min(230px,21vw);z-index:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.hero-cta{position:absolute;inset-inline-start:6%;bottom:6rem;z-index:4;width:132px;height:132px;border-radius:50%;background:var(--lime);color:var(--ink);
+  display:grid;place-items:center;text-align:center;font-family:Cairo;font-weight:900;font-size:1rem;line-height:1.15;transition:.25s}
+.hero-cta:hover{transform:scale(1.06) rotate(-4deg)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid rgba(255,255,255,.25);margin-top:4rem;padding:1.6rem 0;position:relative;z-index:3}
+.stat b{display:block;font-family:Cairo;font-weight:900;font-size:clamp(1.8rem,3.6vw,2.9rem);color:#fff;line-height:1}
+.stat span{display:block;margin-top:.4rem;font-size:.82rem;font-weight:600;color:#c3c6ff}
+.scroll-cue{display:flex;justify-content:center;padding-bottom:1.2rem}
+.scroll-cue a{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;color:#c3c6ff}
+.scroll-cue svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* marquee */
+.marq{background:var(--lime);color:var(--ink);overflow:hidden;border-block:0;transform:rotate(-1.2deg) scale(1.02);margin:-1.4rem 0 0;position:relative;z-index:5}
+.marq .track{display:flex;align-items:center;gap:1.8rem;white-space:nowrap;padding:.85rem 0;animation:slide 26s linear infinite;font-family:Cairo;font-weight:900;font-size:clamp(1.1rem,2.4vw,1.9rem);letter-spacing:-.01em}
+.marq svg{width:20px;height:20px;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.dark{background:var(--ink);padding:5.5rem 0}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:800;letter-spacing:.06em;color:var(--lime);text-transform:uppercase;margin-bottom:1.2rem}
+.eyebrow:before{content:"";width:9px;height:9px;background:var(--lime);transform:rotate(45deg)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,3.6rem);max-width:24ch}
+.sec-head h2 em{font-style:normal;color:var(--lime)}
+.sec-head p{margin:.9rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.8;max-width:46ch;font-weight:500}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{border:1px solid #242424;background:#101010;border-radius:18px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:#3a3a3a}
+.card .art{height:170px;overflow:hidden;background:#171717;position:relative}
+.card .art svg{width:100%;height:100%}
+.card .body{padding:1.2rem 1.2rem 1.4rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card h3{font-size:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.card p{margin:0;color:#9d9d96;font-size:.9rem;line-height:1.75;font-weight:500}
+.card .arrow{width:34px;height:34px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;flex:none;transition:.2s}
+.card:hover .arrow{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.card.hi{background:var(--blue);border-color:var(--blue)}
+.card.hi p{color:#d6d8ff}
+.card.hi .arrow{border-color:rgba(255,255,255,.5)}
+.card.hi:hover .arrow{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+.light{background:var(--paper);color:var(--ink);padding:5.5rem 0}
+.light .eyebrow{color:var(--blue)}
+.light .eyebrow:before{background:var(--blue)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.split h2{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.03em}
+.split h2 span{color:var(--blue)}
+.split p{font-size:1rem;line-height:1.9;color:#3d3d38;font-weight:500;margin:1.2rem 0 0;max-width:44ch}
+.split-art{position:relative;border-radius:24px;overflow:hidden;background:#e4e3d9;aspect-ratio:1/.95}
+.split-art svg{width:100%;height:100%}
+.feats{display:grid;gap:.8rem;margin-top:1.8rem}
+.feat{display:flex;align-items:center;gap:.8rem;font-weight:800;font-size:.95rem}
+.feat .dot{width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
+
+/* work */
+.works{background:#0b0b0b;padding:5.5rem 0}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.filters button{background:transparent;border:1px solid #2c2c2c;color:#bdbdb6;font-family:Tajawal;font-weight:700;font-size:.85rem;padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:.2s}
+.filters button[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.work{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#141414;cursor:pointer;transition:.35s;border:1px solid #1f1f1f}
+.work svg{width:100%;height:100%;transition:transform .5s}
+.work:hover svg{transform:scale(1.05)}
+.work .meta{position:absolute;inset:auto 0 0 0;padding:1rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.work h3{font-size:1.1rem}
+.work small{color:#cfcfc8;font-weight:600;font-size:.78rem}
+.work .cat{font-size:.7rem;font-weight:800;border:1px solid rgba(255,255,255,.4);padding:.15rem .5rem;border-radius:999px;white-space:nowrap}
+.work.hide{display:none}
+
+/* clients */
+.clients{background:#0b0b0b;padding:0 0 5rem}
+.client-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#242424;border:1px solid #242424;border-radius:16px;overflow:hidden}
+.client{background:#0f0f0f;display:grid;place-items:center;padding:1.6rem .6rem;font-family:Cairo;font-weight:900;font-size:1.15rem;color:#7e7e77;transition:.25s}
+.client:hover{color:var(--lime);background:#141414}
+
+/* footer */
+footer{background:var(--blue);padding:4.5rem 0 2rem;position:relative;overflow:hidden}
+footer .big{font-size:clamp(2rem,7.5vw,6rem);color:var(--lime);line-height:1.25;letter-spacing:-.04em}
+footer .big span{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.28)}
+footer h4{font-size:.85rem;letter-spacing:.08em;color:#b9bcff;margin-bottom:1rem;font-weight:800}
+footer a{display:block;padding:.28rem 0;font-size:.92rem;font-weight:600;color:#e7e8ff}
+footer a:hover{color:var(--lime)}
+.fbottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.2);font-size:.78rem;color:#b9bcff}
+.demo-tag{border:1px solid rgba(255,255,255,.4);padding:.18rem .55rem;border-radius:999px;font-weight:700}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .links{display:none}
+  .burger{display:grid}
+  .links.open{display:flex;position:absolute;top:64px;inset-inline:4vw;background:#0f0f0f;border:1px solid #262626;border-radius:16px;flex-direction:column;gap:0;padding:.6rem 1rem}
+  .links.open a{padding:.8rem 0;border-bottom:1px solid #1f1f1f}
+  .avail{display:none}
+  .hero{padding-top:6rem}
+  .hero-top{grid-template-columns:1fr;text-align:center}
+  .hero-top .lead,.hero-top .right,.badge{justify-self:center;text-align:center}
+  .hero-top .right{display:none}
+  .hero-figure{width:min(230px,52vw);inset-inline-end:50%;transform:translateX(50%);bottom:-1.5rem}
+  .hero-cta{position:static;margin:1.6rem auto 0;width:112px;height:112px;font-size:.9rem}
+  .hero-stats{margin-top:2rem;gap:.6rem}
+  .hero-stats .stat b{font-size:1.6rem}
+  .cards,.work-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:2rem}
+  .split-art{order:-1;aspect-ratio:1/.8}
+  .client-strip{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:1fr}
+  .marq .track{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .marq .track,.brand .star,.avail i,.scroll-cue svg{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+html{overflow-x:hidden}@media(max-width:960px){.hero-figure{left:50%;right:auto;inset-inline-end:auto;transform:translateX(-50%);width:150px;bottom:-20px}.hero-type{padding-bottom:130px}.hero-cta{position:relative;z-index:4;bottom:auto;inset-inline-start:auto;margin:24px auto 0}.hero-stats{margin-top:20px}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 7.1L21 6.3l-4.4 5.7L23 12l-6.4 3.2L20 22l-6.8-3.6L12 25l-1.2-6.6L4 22l3.4-6.8L1 12l6.4 0L3 6.3l6.8 1.8z" fill="currentColor"/></svg>
+      بكسل
+    </a>
+    <nav class="links" id="links">
+      <a href="#services">المسارات</a>
+      <a href="#work">مشاريع الطلاب</a>
+      <a href="#studio">الأكاديمية</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-end">
+      <span class="avail"><i></i> التسجيل مفتوح للدفعة الجديدة</span>
+      <a class="btn" href="#contact">ابدأ التعلم
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 6l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">منذ ٢٠١٨ · أونلاين وحضوريًا</span>
+        <p class="lead">أكاديمية عربية تعلّم البرمجة والتصميم بمنهج مشاريع عملي، من أول سطر كود إلى أول مشروع في ملف أعمالك.</p>
+        <div class="right">٩ مدربين<br>٣ مسارات<br>منهج واحد عملي</div>
+      </div>
+
+      <div class="hero-type">
+        <h1>تعلّم البرمجة <span>والتصميم</span></h1>
+        <svg class="hero-figure" viewBox="0 0 420 400" role="img" aria-label="رسم توضيحي لشخص يعمل على حاسوبه">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3f2e7"/><stop offset="1" stop-color="#cfcec0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="210" cy="372" rx="150" ry="22" fill="#0a0a0a" opacity=".35"/>
+          <g stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round">
+            <path d="M120 372c0-70 34-118 90-118s90 48 90 118z" fill="#d9ff3d"/>
+            <path d="M152 372V262h116v110z" fill="#1b27e8"/>
+            <circle cx="210" cy="196" r="62" fill="url(#g1)"/>
+            <path d="M148 190c0-40 26-66 62-66s62 26 62 66c-10-30-30-38-62-38s-52 8-62 38z" fill="#0b0b0b"/>
+            <path d="M176 200c6-8 14-8 20 0M224 200c6-8 14-8 20 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path d="M198 226c8 6 16 6 24 0" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <rect x="128" y="286" width="164" height="12" rx="6" fill="#0b0b0b"/>
+            <path d="M258 250c22 10 34 30 34 52" fill="none" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="292" cy="300" r="16" fill="#d9ff3d"/>
+          </g>
+          <g fill="#0b0b0b" opacity=".5"><circle cx="92" cy="120" r="5"/><circle cx="330" cy="96" r="7"/><circle cx="360" cy="180" r="4"/><circle cx="70" cy="220" r="6"/></g>
+          <path d="M330 40l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#d9ff3d" stroke="#0b0b0b" stroke-width="5"/>
+        </svg>
+        <a class="hero-cta" href="#work">شاهد<br>المشاريع<br>
+          <svg width="18" height="18" viewBox="0 0 18 18" style="margin:0 auto" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b data-count="1200">١٢٠٠+</b><span>خريج وخريجة</span></div>
+        <div class="stat"><b data-count="45">٤٥+</b><span>دورة تدريبية</span></div>
+        <div class="stat"><b data-count="950">٩٥٠+</b><span>مشروع تخرج</span></div>
+      </div>
+      <div class="scroll-cue">
+        <a href="#services">انزل للأسفل
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="track">
+      <span>تطوير واجهات</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>بايثون</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>تجربة مستخدم</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>موشن جرافيك</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>تسويق رقمي</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>تطوير واجهات</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>بايثون</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>تجربة مستخدم</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>موشن جرافيك</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+      <span>تسويق رقمي</span><svg viewBox="0 0 24 24"><path d="M12 0l3 9h9l-7.3 5.3L19.5 24 12 18.5 4.5 24l2.8-9.7L0 9h9z" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <section class="dark" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">المسارات التعليمية</span>
+          <h2>مسارات تعليمية <em>من الصفر للاحتراف.</em></h2>
+          <p>ثلاثة مسارات رئيسية، كل مسار سلسلة دورات متدرجة تنتهي بمشروع تخرج حقيقي يراجعه مدربوك خطوة بخطوة.</p>
+        </div>
+        <a class="btn outline" href="#work">كل المسارات
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="art">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="بناء العلامة">
+              <rect width="400" height="200" fill="#171717"/>
+              <g stroke="#d9ff3d" stroke-width="4" fill="none">
+                <circle cx="120" cy="100" r="52"/><rect x="196" y="48" width="104" height="104" transform="rotate(12 248 100)"/>
+                <path d="M330 60l30 80h-60z"/>
+              </g>
+              <g fill="#3a3a3a"><circle cx="60" cy="40" r="6"/><circle cx="350" cy="150" r="8"/><circle cx="180" cy="170" r="5"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>مسار تطوير الويب
+              <span class="arrow"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M11 3H4M11 3v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            </h3>
+            <p>من HTML وCSS إلى JavaScript وبناء مواقع كاملة. أربع دورات متدرجة تنتهي بموقعك الشخصي منشورًا على الإنترنت.</p>
+          </div>
+        </article>
+
+        <article class="card hi reveal">
+          <div class="art">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="حل رقمي">
+              <rect width="400" height="200" fill="#1b27e8"/>
+              <g stroke="#d9ff3d" stroke-width="4" fill="none">
+                <rect x="60" y="46" width="180" height="110" rx="10"/><path d="M60 76h180M86 46v110"/>
+                <rect x="270" y="70" width="70" height="86" rx="8" fill="#0b0b0b" stroke="#d9ff3d"/>
+              </g>
+              <g fill="#d9ff3d"><circle cx="90" cy="61" r="4"/><circle cx="104" cy="61" r="4"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>مسار بايثون والبيانات
+              <span class="arrow"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M11 3H4M11 3v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            </h3>
+            <p>أساسيات البرمجة بلغة بايثون ثم التعامل مع البيانات وتحليلها، بتطبيقات عملية من الحياة اليومية في كل درس.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="art">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="التسويق والحملات">
+              <rect width="400" height="200" fill="#171717"/>
+              <g stroke="#d9ff3d" stroke-width="4" fill="none">
+                <path d="M70 130l80-60 60 40 60-50 60 30"/>
+                <circle cx="150" cy="70" r="10"/><circle cx="210" cy="110" r="10"/><circle cx="270" cy="60" r="10"/>
+              </g>
+              <g fill="#1b27e8"><rect x="60" y="150" width="80" height="14"/><rect x="160" y="150" width="120" height="14"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>مسار التصميم والتسويق
+              <span class="arrow"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M11 3H4M11 3v7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            </h3>
+            <p>مبادئ التصميم وواجهات المستخدم ثم أساسيات التسويق الرقمي، مع مشروع حملة كامل من الفكرة إلى النشر.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="studio">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">عن الأكاديمية</span>
+        <h2>التعلم يلتقي <span>بالتطبيق.</span></h2>
+        <p>تسعة مدربين يعملون في السوق ويعلمون ما يحتاجه فعلًا. نؤمن أن البرمجة والتصميم لا يُتعلمان بالمشاهدة، بل بالممارسة: كل درس له تطبيق، وكل دورة لها مشروع، وكل طالب له مراجعة فردية.</p>
+        <div class="feats">
+          <div class="feat"><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6l3.4 3.4L11 2" fill="none" stroke="#0b0b0b" stroke-width="2.2"/></svg></span> مدربون يعملون في السوق الآن</div>
+          <div class="feat"><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6l3.4 3.4L11 2" fill="none" stroke="#0b0b0b" stroke-width="2.2"/></svg></span> منهج مشاريع لا محاضرات فقط</div>
+          <div class="feat"><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6l3.4 3.4L11 2" fill="none" stroke="#0b0b0b" stroke-width="2.2"/></svg></span> متابعة فردية لكل طالب</div>
+        </div>
+        <a class="btn" href="#contact" style="margin-top:1.6rem;background:#0b0b0b;color:#fff">اعرف أكثر
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+      <div class="split-art reveal">
+        <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="لوحة تجريدية بأشكال هندسية">
+          <rect width="500" height="480" fill="#e6e5da"/>
+          <g stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round">
+            <circle cx="250" cy="190" r="110" fill="#1b27e8"/>
+            <path d="M140 430c0-90 48-150 110-150s110 60 110 150z" fill="#d9ff3d"/>
+            <circle cx="212" cy="176" r="14" fill="#0b0b0b"/><circle cx="288" cy="176" r="14" fill="#0b0b0b"/>
+            <path d="M222 222c16 14 40 14 56 0" fill="none" stroke-width="7" stroke-linecap="round"/>
+            <path d="M250 80V40" stroke-width="7"/>
+            <circle cx="250" cy="30" r="12" fill="#d9ff3d"/>
+          </g>
+          <g fill="#0b0b0b"><rect x="60" y="60" width="46" height="46" transform="rotate(-12 83 83)"/><rect x="396" y="330" width="56" height="16"/></g>
+          <path d="M400 90l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#d9ff3d" stroke="#0b0b0b" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">مشاريع الطلاب</span>
+          <h2>مشاريع تخرج <em>تتحدث عن نفسها.</em></h2>
+        </div>
+        <div class="filters" role="group" aria-label="تصفية المشاريع">
+          <button aria-pressed="true" data-f="all">الكل</button>
+          <button aria-pressed="false" data-f="web">مواقع</button>
+          <button aria-pressed="false" data-f="brand">تصميم</button>
+          <button aria-pressed="false" data-f="campaign">تسويق</button>
+        </div>
+      </div>
+
+      <div class="work-grid" id="works">
+        <article class="work reveal" data-cat="brand">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="هوية مقهى ركن">
+            <rect width="400" height="300" fill="#d9ff3d"/>
+            <g stroke="#0b0b0b" stroke-width="7" fill="none">
+              <circle cx="200" cy="140" r="70"/><path d="M130 210h140l-14 50h-112z" fill="#0b0b0b"/>
+              <path d="M60 60l30 30M340 60l-30 30M200 30v22"/>
+            </g>
+            <text x="200" y="160" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="46" fill="#0b0b0b">ركن</text>
+          </svg>
+          <div class="meta"><div><h3>هوية مقهى ركن</h3><small>مشروع تخرج · مسار التصميم</small></div><span class="cat">تصميم</span></div>
+        </article>
+
+        <article class="work reveal" data-cat="web">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="متجر خيط">
+            <rect width="400" height="300" fill="#1b27e8"/>
+            <g stroke="#fff" stroke-width="6" fill="none">
+              <rect x="70" y="60" width="260" height="180" rx="12"/><path d="M70 96h260M110 60v180"/>
+            </g>
+            <g fill="#d9ff3d"><rect x="130" y="120" width="80" height="12"/><rect x="130" y="148" width="150" height="12"/><rect x="130" y="176" width="110" height="12"/></g>
+            <circle cx="90" cy="78" r="6" fill="#d9ff3d"/>
+          </svg>
+          <div class="meta"><div><h3>متجر خيط</h3><small>مشروع تخرج · مسار الويب</small></div><span class="cat">مواقع</span></div>
+        </article>
+
+        <article class="work reveal" data-cat="campaign">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="حملة صيف">
+            <rect width="400" height="300" fill="#ff6a3d"/>
+            <g stroke="#0b0b0b" stroke-width="7">
+              <circle cx="140" cy="150" r="56" fill="#d9ff3d"/><path d="M230 210l60-120 60 120z" fill="#1b27e8"/>
+            </g>
+            <g fill="#0b0b0b"><rect x="60" y="240" width="120" height="14"/><rect x="200" y="240" width="70" height="14"/></g>
+          </svg>
+          <div class="meta"><div><h3>حملة صيف</h3><small>مشروع تخرج · مسار التسويق</small></div><span class="cat">تسويق</span></div>
+        </article>
+
+        <article class="work reveal" data-cat="web">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="تطبيق دفع">
+            <rect width="400" height="300" fill="#f1f0e9"/>
+            <g stroke="#0b0b0b" stroke-width="7" fill="none">
+              <rect x="140" y="50" width="120" height="200" rx="22"/><path d="M180 70h40"/>
+            </g>
+            <g fill="#1b27e8"><rect x="160" y="100" width="80" height="40" rx="8"/></g>
+            <g fill="#0b0b0b"><rect x="160" y="156" width="80" height="10" rx="5"/><rect x="160" y="176" width="56" height="10" rx="5"/></g>
+            <circle cx="200" cy="222" r="10" fill="#d9ff3d" stroke="#0b0b0b" stroke-width="5"/>
+          </svg>
+          <div class="meta"><div><h3>تطبيق دفع</h3><small>مشروع تخرج · مسار الويب</small></div><span class="cat">مواقع</span></div>
+        </article>
+
+        <article class="work reveal" data-cat="brand">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="علامة عطور">
+            <rect width="400" height="300" fill="#151515"/>
+            <g stroke="#d9ff3d" stroke-width="6" fill="none">
+              <rect x="160" y="120" width="80" height="130" rx="14"/><path d="M180 120V90h40v30"/>
+              <circle cx="200" cy="180" r="20"/>
+            </g>
+            <g stroke="#3a3a3a" stroke-width="4"><path d="M40 260h320"/></g>
+          </svg>
+          <div class="meta"><div><h3>علامة عطور</h3><small>مشروع تخرج · مسار التصميم</small></div><span class="cat">تصميم</span></div>
+        </article>
+
+        <article class="work reveal" data-cat="web">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="موقع فعاليات">
+            <rect width="400" height="300" fill="#1b27e8"/>
+            <g stroke="#d9ff3d" stroke-width="7" fill="none">
+              <path d="M80 220V120l60 40 60-80 60 90 60-50v100"/>
+            </g>
+            <g fill="#fff"><circle cx="90" cy="250" r="8"/><circle cx="150" cy="250" r="8"/><circle cx="210" cy="250" r="8"/><circle cx="270" cy="250" r="8"/><circle cx="330" cy="250" r="8"/></g>
+          </svg>
+          <div class="meta"><div><h3>موقع فعاليات</h3><small>مشروع تخرج · مسار الويب</small></div><span class="cat">مواقع</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:1.4rem">
+        <h2 style="font-size:1rem;letter-spacing:.08em;color:#8d8d86;font-weight:800">شركاء التدريب والتوظيف</h2>
+      </div>
+      <div class="client-strip reveal">
+        <div class="client">ركن</div>
+        <div class="client">خيط</div>
+        <div class="client">سُهى</div>
+        <div class="client">ميزان</div>
+        <div class="client">بحر</div>
+        <div class="client">نواة</div>
+      </div>
+    </div>
+  </section>
+  <section class="dark" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">الأسئلة الشائعة</span>
+          <h2>كل ما تريد <em>معرفته.</em></h2>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card reveal"><div class="body"><h3>هل أحتاج خبرة سابقة؟</h3><p>لا. كل مسار يبدأ من الصفر المطلق، وما نطلبه فقط هو التزام ساعتين يوميًا ومعرفة أساسية باستخدام الحاسوب.</p></div></article>
+        <article class="card reveal"><div class="body"><h3>كم تبلغ الرسوم؟</h3><p>الدورة الواحدة ١٢٠٠ ج.م، والمسار الكامل ٤٥٠٠ ج.م مع إمكانية التقسيط على ثلاث دفعات بدون فوائد.</p></div></article>
+        <article class="card reveal"><div class="body"><h3>هل الدراسة أونلاين؟</h3><p>الحصص المسجلة متاحة دائمًا، واللقاءات المباشرة أسبوعية أونلاين، مع مقر للمراجعة الحضورية لمن يفضل.</p></div></article>
+        <article class="card reveal"><div class="body"><h3>هل أحصل على شهادة؟</h3><p>نعم، شهادة إتمام لكل مسار بعد تسليم مشروع التخرج ومراجعته، إضافة إلى خطاب توصية للمتفوقين.</p></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#d9ff3d">تواصل</p>
+    <h2 class="big reveal">ابدأ رحلتك،<br><span>سطر كود كل يوم.</span></h2>
+    <div class="fgrid">
+      <div>
+        <h4>جاهز تبدأ؟</h4>
+        <p style="color:#d6d8ff;font-size:.92rem;line-height:1.8;max-width:34ch;margin:0 0 1rem">اكتب لنا هدفك التعليمي، وسيقترح عليك فريق القبول المسار الأنسب خلال يوم عمل.</p>
+        <a class="btn" href="#brief">اطلب استشارة مجانية
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+      <div>
+        <h4>الأكاديمية</h4>
+        <a href="#services">المسارات</a>
+        <a href="#work">مشاريع الطلاب</a>
+        <a href="#studio">عن الأكاديمية</a>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <a href="#top">العنوان: [يُضاف عنوان المقر]</a>
+        <a href="#top">الهاتف: [يُضاف رقم الهاتف]</a>
+        <a href="#top">الأحد إلى الخميس · ١٠ ص إلى ٦ م</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>بكسل · أكاديمية البرمجة والتصميم</span>
+      <span class="demo-tag">جميع الحقوق محفوظة ٢٠٢٦</span>
+    </div>
+  </div>
+<div id="brief" class="wrap" style="padding:50px 0"><h3>اطلب استشارة مجانية</h3><p>اكتب هدفك التعليمي وسيرد عليك فريق القبول بخطة مقترحة.</p><form id="briefForm"><label for="idea">هدفك التعليمي</label><input id="idea" required placeholder="مثال: أريد تعلم تطوير المواقع من الصفر" style="padding:14px;width:min(100%,500px)"><button class="btn">إرسال</button><p id="briefResult" role="status"></p></form></div></footer>
+
+<script>
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+const burger = document.getElementById('burger');
+const links = document.getElementById('links');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open'); burger.setAttribute('aria-expanded','false');
+}));
+
+// counters
+const fmt = n => n.toLocaleString('ar-EG');
+const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const counters = noMotion ? [] : document.querySelectorAll('[data-count]');
+const cio = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.count;
+    let start = 0, t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / 1400);
+      const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmt(v) + (p === 1 ? '+' : '');
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    cio.unobserve(el);
+  });
+}, {threshold:.6});
+counters.forEach(c => cio.observe(c));
+
+// filter
+document.querySelectorAll('.filters button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    const f = b.dataset.f;
+    document.querySelectorAll('.work').forEach(w => {
+      w.classList.toggle('hide', f !== 'all' && w.dataset.cat !== f);
+    });
+  });
+});
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelector('#briefForm').onsubmit=e=>{e.preventDefault();document.querySelector('#briefResult').textContent='وصلنا طلبك، وسيتواصل معك فريق القبول خلال يوم عمل.'};</script>
+</body>
+</html>

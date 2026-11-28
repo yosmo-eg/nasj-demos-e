@@ -1,0 +1,54 @@
+{
+  "batch": "e",
+  "base_url": "https://yosmo-eg.github.io/nasj-demos-e/",
+  "sites": [
+    {
+      "folder": "comics",
+      "title": "خربش",
+      "field": "أكاديمية رسم وقصص للأطفال",
+      "description": "ألوان كوميكس مرحة، جدول أسبوعي تفاعلي ونموذج تسجيل.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/comics/",
+      "screenshot": "shots/comics.png"
+    },
+    {
+      "folder": "studio",
+      "title": "بكسل",
+      "field": "أكاديمية برمجة وتصميم",
+      "description": "أزرق كهربائي وليموني، مشاريع طلاب قابلة للتصفية ونموذج استشارة.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/studio/",
+      "screenshot": "shots/studio.png"
+    },
+    {
+      "folder": "portfolio",
+      "title": "آسر حمزة",
+      "field": "معلم رسم وتصوير",
+      "description": "عالم داكن بالتركواز والأحمر، دروس وأسعار ومعرض.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/portfolio/",
+      "screenshot": "shots/portfolio.png"
+    },
+    {
+      "folder": "editorial",
+      "title": "سامي الحريري",
+      "field": "معلم لغة عربية",
+      "description": "تصميم تحريري كريمي وأحمر طوبي، دورات وأسئلة شائعة وحجز حصة.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/editorial/",
+      "screenshot": "shots/editorial.png"
+    },
+    {
+      "folder": "workshop",
+      "title": "تجربة",
+      "field": "نادي علوم للأطفال",
+      "description": "دفتر شبكي وقصاصات ورقية، جدول تجارب ونموذج حجز.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/workshop/",
+      "screenshot": "shots/workshop.png"
+    },
+    {
+      "folder": "newspaper",
+      "title": "براعم",
+      "field": "جريدة مدرسة ابتدائية",
+      "description": "صفحة جريدة مرسومة، أخبار مدرسية قابلة للتصفية وسؤال تفاعلي.",
+      "url": "https://yosmo-eg.github.io/nasj-demos-e/newspaper/",
+      "screenshot": "shots/newspaper.png"
+    }
+  ]
+}
